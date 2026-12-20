@@ -83,8 +83,28 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("divide: 0-д хуваахад exception")
+    @DisplayName("divide: 0-д хуваахад exception, мессеж нь спецификацийнх")
     void divideByZeroThrows() {
-        assertThrows(IllegalArgumentException.class, () -> calc.divide(1, 0));
+        IllegalArgumentException e =
+            assertThrows(IllegalArgumentException.class, () -> calc.divide(1, 0));
+        assertEquals("0-д хуваах боломжгүй", e.getMessage());
+    }
+
+    @Test
+    @DisplayName("divide: хуваагч сөрөг бол 0-ийн зүг таслана")
+    void divideByNegativeDivisor() {
+        assertEquals(-3, calc.divide(7, -2));
+    }
+
+    @Test
+    @DisplayName("divide: хоёулаа сөрөг бол үр дүн эерэг")
+    void divideTwoNegatives() {
+        assertEquals(3, calc.divide(-7, -2));
+    }
+
+    @Test
+    @DisplayName("divide: int-ийн ирмэг, MIN_VALUE / -1 халина")
+    void divideMinValueByMinusOneOverflows() {
+        assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, -1));
     }
 }

@@ -3,8 +3,8 @@ package mn.edu.must.sqat;
 /**
  * Лаб 15 — Энгийн тооны машин.
  *
- * <p>Эхлэлийн код: add, subtract бэлэн байгаа.
- * PR #1-ээр multiply, divide-ыг тесттэй нь хамт нэмнэ.</p>
+ * <p>Бүх үйлдэл int төрлийн хүрээнд ажиллана. Үр дүн int-д багтахгүй бол
+ * Java-гийн дүрмээр халина (overflow), exception шидэхгүй.</p>
  */
 public final class Calculator {
 
@@ -24,7 +24,9 @@ public final class Calculator {
     }
 
     /**
-     * Бүхэл тоон хуваалт, бутархай хэсгийг таслана.
+     * Бүхэл тоон хуваалт, бутархай хэсгийг 0-ийн зүг таслана: divide(-7, 2) == -3.
+     *
+     * <p>Цорын ганц халих тохиолдол: divide(Integer.MIN_VALUE, -1) == Integer.MIN_VALUE.</p>
      *
      * @throws IllegalArgumentException b == 0 үед
      */
