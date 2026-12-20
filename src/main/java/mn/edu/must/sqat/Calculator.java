@@ -36,4 +36,16 @@ public final class Calculator {
         }
         return a / b;
     }
+
+    /**
+     * a тоо b-ийн хэдэн хувь болох, ж: percentOf(25, 200) == 12.5.
+     *
+     * @return хувь; b == 0 үед хувь тодорхойгүй тул тохиролцоогоор 0
+     */
+    public double percentOf(int a, int b) {
+        if (b == 0) {
+            return 0;
+        }
+        return a * 100.0 / b;
+    }
 }

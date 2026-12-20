@@ -107,4 +107,28 @@ class CalculatorTest {
     void divideMinValueByMinusOneOverflows() {
         assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, -1));
     }
+
+    @Test
+    @DisplayName("percentOf: бутархай хувь таслагдахгүй")
+    void percentOfKeepsFraction() {
+        assertEquals(12.5, calc.percentOf(25, 200), 1e-9);
+    }
+
+    @Test
+    @DisplayName("percentOf: 100%-иас их")
+    void percentOfAboveHundred() {
+        assertEquals(150.0, calc.percentOf(3, 2), 1e-9);
+    }
+
+    @Test
+    @DisplayName("percentOf: сөрөг хувь")
+    void percentOfNegative() {
+        assertEquals(-50.0, calc.percentOf(-1, 2), 1e-9);
+    }
+
+    @Test
+    @DisplayName("percentOf: b == 0 үед 0")
+    void percentOfZeroBase() {
+        assertEquals(0.0, calc.percentOf(5, 0), 1e-9);
+    }
 }
